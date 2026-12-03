@@ -1,0 +1,10 @@
+# .github/metadata.yaml
+description: "Apple Podcasts' itunes: RSS tags for Swift."
+topics:
+  - standards
+  - rss
+  - podcasts
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: standards

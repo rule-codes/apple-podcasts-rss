@@ -1,0 +1,12 @@
+extension ITunes {
+
+    public struct Category: Hashable, Sendable {
+        public let text: String
+        public let subcategory: String?
+
+        public init(text: String, subcategory: String? = nil) {
+            self.text = text
+            self.subcategory = subcategory
+        }
+    }
+}
