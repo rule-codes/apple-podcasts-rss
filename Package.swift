@@ -12,25 +12,31 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "ITunes", targets: ["ITunes"]),
-        .library(name: "ITunes Foundation Integration", targets: ["ITunes Foundation Integration"]),
+        .library(name: "Apple Podcasts RSS", targets: ["Apple Podcasts RSS"]),
+        .library(
+            name: "Apple Podcasts RSS Foundation Integration",
+            targets: ["Apple Podcasts RSS Foundation Integration"]
+        ),
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5322", branch: "main"),
     ],
     targets: [
         .target(
-            name: "ITunes",
+            name: "Apple Podcasts RSS",
             dependencies: [
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "RFC 5322", package: "ietf-rfc-5322"),
             ]
         ),
         .target(
-            name: "ITunes Foundation Integration",
+            name: "Apple Podcasts RSS Foundation Integration",
             dependencies: [
-                .target(name: "ITunes"),
+                .target(name: "Apple Podcasts RSS"),
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "RFC 3986 Foundation Integration", package: "ietf-rfc-3986"),
                 .product(name: "RFC 5322", package: "ietf-rfc-5322"),
@@ -38,18 +44,20 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "ITunes Tests",
+            name: "Apple Podcasts RSS Tests",
             dependencies: [
-                .target(name: "ITunes"),
+                .target(name: "Apple Podcasts RSS"),
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "RFC 5322", package: "ietf-rfc-5322"),
             ]
         ),
         .testTarget(
-            name: "ITunes Foundation Integration Tests",
+            name: "Apple Podcasts RSS Foundation Integration Tests",
             dependencies: [
-                .target(name: "ITunes"),
-                .target(name: "ITunes Foundation Integration"),
+                .target(name: "Apple Podcasts RSS"),
+                .target(name: "Apple Podcasts RSS Foundation Integration"),
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "RFC 5322", package: "ietf-rfc-5322"),
             ]

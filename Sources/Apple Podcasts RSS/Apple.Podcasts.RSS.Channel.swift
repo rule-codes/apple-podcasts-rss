@@ -1,6 +1,6 @@
 public import RFC_3986
 
-extension ITunes {
+extension Apple.Podcasts.RSS {
 
     public struct Channel: Hashable, Sendable {
 

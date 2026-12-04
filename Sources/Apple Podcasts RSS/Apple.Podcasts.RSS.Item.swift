@@ -1,6 +1,7 @@
+public import Cardinal
 public import RFC_3986
 
-extension ITunes {
+extension Apple.Podcasts.RSS {
 
     public struct Item: Hashable, Sendable {
 
@@ -12,9 +13,9 @@ extension ITunes {
 
         public let episodeType: EpisodeType?
 
-        public let season: Int?
+        public let season: Cardinal?
 
-        public let episode: Int?
+        public let episode: Cardinal?
 
         public let title: String?
 
@@ -29,8 +30,8 @@ extension ITunes {
             duration: Duration? = nil,
             explicit: Bool? = nil,
             episodeType: EpisodeType? = nil,
-            season: Int? = nil,
-            episode: Int? = nil,
+            season: Cardinal? = nil,
+            episode: Cardinal? = nil,
             title: String? = nil,
             subtitle: String? = nil,
             summary: String? = nil,

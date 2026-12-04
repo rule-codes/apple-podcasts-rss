@@ -1,4 +1,4 @@
-extension ITunes {
+extension Apple.Podcasts.RSS {
 
     public struct Category: Hashable, Sendable {
         public let text: String

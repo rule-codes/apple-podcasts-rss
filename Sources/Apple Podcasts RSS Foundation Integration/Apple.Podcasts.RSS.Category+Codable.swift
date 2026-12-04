@@ -1,6 +1,6 @@
-public import ITunes
+public import Apple_Podcasts_RSS
 
-extension ITunes.Category: Encodable, Decodable {
+extension Apple.Podcasts.RSS.Category: Encodable, Decodable {
 
     enum CodingKeys: String, CodingKey {
         case text

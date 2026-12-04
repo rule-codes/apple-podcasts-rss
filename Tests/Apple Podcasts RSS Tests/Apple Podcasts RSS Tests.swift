@@ -1,24 +1,24 @@
-import ITunes
+import Apple_Podcasts_RSS
 import RFC_3986
 import RFC_5322
 import Testing
 
-enum `ITunes Tests` {}
+enum `Apple Podcasts RSS Tests` {}
 
-extension `ITunes Tests` {
+extension `Apple Podcasts RSS Tests` {
     @Suite
-    struct `ITunes podcast tags` {
+    struct `Apple Podcasts RSS podcast tags` {
         @Test
         func `a podcast channel carries an owner, artwork and categories`() throws {
-            let channel = ITunes.Channel(
+            let channel = Apple.Podcasts.RSS.Channel(
                 author: "John Doe",
-                owner: ITunes.Owner(
+                owner: Apple.Podcasts.RSS.Owner(
                     name: "Jane Smith",
                     email: try IETF.RFC.`5322`.Mailbox("jane@example.com")
                 ),
                 image: try IETF.RFC.`3986`.URI("https://example.com/art.jpg"),
                 categories: [
-                    ITunes.Category(text: "Technology", subcategory: "Podcasting")
+                    Apple.Podcasts.RSS.Category(text: "Technology", subcategory: "Podcasting")
                 ],
                 explicit: false,
                 type: .episodic
@@ -32,8 +32,8 @@ extension `ITunes Tests` {
 
         @Test
         func `a podcast episode carries a duration, season and episode number`() throws {
-            let episode = ITunes.Item(
-                duration: ITunes.Duration(hours: 0, minutes: 45, seconds: 30),
+            let episode = Apple.Podcasts.RSS.Item(
+                duration: Apple.Podcasts.RSS.Duration(hours: 0, minutes: 45, seconds: 30),
                 episodeType: .full,
                 season: 1,
                 episode: 5
@@ -47,7 +47,7 @@ extension `ITunes Tests` {
 
         @Test
         func `a duration is written as a total number of seconds`() {
-            let duration: ITunes.Duration = 3665
+            let duration: Apple.Podcasts.RSS.Duration = 3665
 
             #expect(duration.hours == 1)
             #expect(duration.minutes == 1)
@@ -58,12 +58,12 @@ extension `ITunes Tests` {
         @available(macOS 13, iOS 16, tvOS 16, watchOS 9, *)
         @Test
         func `a duration converts to and from a Swift duration`() {
-            let duration = ITunes.Duration(Swift::Duration.seconds(3665))
+            let duration = Apple.Podcasts.RSS.Duration(Swift::Duration.seconds(3665))
 
             #expect(duration.hours == 1)
             #expect(duration.minutes == 1)
             #expect(duration.seconds == 5)
-            #expect(ITunes.Duration(hours: 1, minutes: 30, seconds: 45).swiftDuration == .seconds(5445))
+            #expect(Apple.Podcasts.RSS.Duration(hours: 1, minutes: 30, seconds: 45).swiftDuration == .seconds(5445))
         }
     }
 }

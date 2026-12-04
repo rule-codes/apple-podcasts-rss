@@ -1,6 +1,6 @@
 public import RFC_5322
 
-extension ITunes {
+extension Apple.Podcasts.RSS {
 
     public struct Owner: Hashable, Sendable {
         public let name: String

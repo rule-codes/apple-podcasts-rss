@@ -1,11 +1,11 @@
-public import ITunes
+public import Apple_Podcasts_RSS
 
-extension ITunes.EpisodeType: Encodable, Decodable {
+extension Apple.Podcasts.RSS.EpisodeType: Encodable, Decodable {
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.singleValueContainer()
         let rawValue = try container.decode(String.self)
-        guard let episodeType = ITunes.EpisodeType(rawValue: rawValue) else {
+        guard let episodeType = Apple.Podcasts.RSS.EpisodeType(rawValue: rawValue) else {
             throw DecodingError.dataCorruptedError(
                 in: container,
                 debugDescription: "Episode type must be full, trailer or bonus, got \(rawValue)"

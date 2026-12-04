@@ -1,4 +1,4 @@
-extension ITunes {
+extension Apple.Podcasts.RSS {
 
     public enum EpisodeType: String, Hashable, Sendable {
         case full

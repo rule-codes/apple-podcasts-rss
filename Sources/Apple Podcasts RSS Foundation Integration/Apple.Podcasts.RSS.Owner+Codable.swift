@@ -1,8 +1,8 @@
+public import Apple_Podcasts_RSS
 internal import RFC_5322
 import RFC_5322_Foundation_Integration
-public import ITunes
 
-extension ITunes.Owner: Encodable, Decodable {
+extension Apple.Podcasts.RSS.Owner: Encodable, Decodable {
 
     enum CodingKeys: String, CodingKey {
         case name

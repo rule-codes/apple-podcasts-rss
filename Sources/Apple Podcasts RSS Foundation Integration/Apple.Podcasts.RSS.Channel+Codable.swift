@@ -1,8 +1,8 @@
-import RFC_3986_Foundation_Integration
-public import ITunes
+public import Apple_Podcasts_RSS
 internal import RFC_3986
+import RFC_3986_Foundation_Integration
 
-extension ITunes.Channel: Encodable, Decodable {
+extension Apple.Podcasts.RSS.Channel: Encodable, Decodable {
 
     enum CodingKeys: String, CodingKey {
         case author
@@ -20,12 +20,12 @@ extension ITunes.Channel: Encodable, Decodable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.init(
             author: try container.decodeIfPresent(String.self, forKey: .author),
-            owner: try container.decodeIfPresent(ITunes.Owner.self, forKey: .owner),
+            owner: try container.decodeIfPresent(Apple.Podcasts.RSS.Owner.self, forKey: .owner),
             image: try container.decodeIfPresent(IETF.RFC.`3986`.URI.self, forKey: .image),
-            categories: try container.decodeIfPresent([ITunes.Category].self, forKey: .categories)
+            categories: try container.decodeIfPresent([Apple.Podcasts.RSS.Category].self, forKey: .categories)
                 ?? [],
             explicit: try container.decodeIfPresent(Bool.self, forKey: .explicit),
-            type: try container.decodeIfPresent(ITunes.PodcastType.self, forKey: .type),
+            type: try container.decodeIfPresent(Apple.Podcasts.RSS.PodcastType.self, forKey: .type),
             subtitle: try container.decodeIfPresent(String.self, forKey: .subtitle),
             summary: try container.decodeIfPresent(String.self, forKey: .summary),
             keywords: try container.decodeIfPresent([String].self, forKey: .keywords)

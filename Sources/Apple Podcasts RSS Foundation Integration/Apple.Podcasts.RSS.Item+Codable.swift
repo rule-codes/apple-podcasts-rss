@@ -1,8 +1,9 @@
-import RFC_3986_Foundation_Integration
-public import ITunes
+public import Apple_Podcasts_RSS
+internal import Cardinal
 internal import RFC_3986
+import RFC_3986_Foundation_Integration
 
-extension ITunes.Item: Encodable, Decodable {
+extension Apple.Podcasts.RSS.Item: Encodable, Decodable {
 
     enum CodingKeys: String, CodingKey {
         case author
@@ -21,14 +22,14 @@ extension ITunes.Item: Encodable, Decodable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.init(
             author: try container.decodeIfPresent(String.self, forKey: .author),
-            duration: try container.decodeIfPresent(ITunes.Duration.self, forKey: .duration),
+            duration: try container.decodeIfPresent(Apple.Podcasts.RSS.Duration.self, forKey: .duration),
             explicit: try container.decodeIfPresent(Bool.self, forKey: .explicit),
             episodeType: try container.decodeIfPresent(
-                ITunes.EpisodeType.self,
+                Apple.Podcasts.RSS.EpisodeType.self,
                 forKey: .episodeType
             ),
-            season: try container.decodeIfPresent(Int.self, forKey: .season),
-            episode: try container.decodeIfPresent(Int.self, forKey: .episode),
+            season: try container.decodeIfPresent(UInt.self, forKey: .season).map(Cardinal.init),
+            episode: try container.decodeIfPresent(UInt.self, forKey: .episode).map(Cardinal.init),
             title: try container.decodeIfPresent(String.self, forKey: .title),
             subtitle: try container.decodeIfPresent(String.self, forKey: .subtitle),
             summary: try container.decodeIfPresent(String.self, forKey: .summary),
@@ -42,8 +43,8 @@ extension ITunes.Item: Encodable, Decodable {
         try container.encodeIfPresent(duration, forKey: .duration)
         try container.encodeIfPresent(explicit, forKey: .explicit)
         try container.encodeIfPresent(episodeType, forKey: .episodeType)
-        try container.encodeIfPresent(season, forKey: .season)
-        try container.encodeIfPresent(episode, forKey: .episode)
+        try container.encodeIfPresent(season.map(UInt.init), forKey: .season)
+        try container.encodeIfPresent(episode.map(UInt.init), forKey: .episode)
         try container.encodeIfPresent(title, forKey: .title)
         try container.encodeIfPresent(subtitle, forKey: .subtitle)
         try container.encodeIfPresent(summary, forKey: .summary)
