@@ -1,6 +1,6 @@
 public import Apple_Podcasts_RSS
-internal import RFC_3986
-import RFC_3986_Foundation_Integration
+internal import IETF_RFC_3986
+import IETF_RFC_3986_Foundation_Integration
 
 extension Apple.Podcasts.RSS.Channel: Encodable, Decodable {
 

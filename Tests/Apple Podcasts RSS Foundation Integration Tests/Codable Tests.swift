@@ -1,8 +1,8 @@
 import Apple_Podcasts_RSS
 import Apple_Podcasts_RSS_Foundation_Integration
 import Foundation
-import RFC_3986
-import RFC_5322
+import IETF_RFC_3986
+import IETF_RFC_5322
 import Testing
 
 enum `Codable Tests` {}

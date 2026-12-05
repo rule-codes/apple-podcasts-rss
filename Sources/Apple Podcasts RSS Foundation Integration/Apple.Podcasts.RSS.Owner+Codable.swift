@@ -1,6 +1,6 @@
 public import Apple_Podcasts_RSS
-internal import RFC_5322
-import RFC_5322_Foundation_Integration
+internal import IETF_RFC_5322
+import IETF_RFC_5322_Foundation_Integration
 
 extension Apple.Podcasts.RSS.Owner: Encodable, Decodable {
 

@@ -1,6 +1,6 @@
 import Apple_Podcasts_RSS
-import RFC_3986
-import RFC_5322
+import IETF_RFC_3986
+import IETF_RFC_5322
 import Testing
 
 enum `Apple Podcasts RSS Tests` {}

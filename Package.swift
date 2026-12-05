@@ -28,8 +28,8 @@ let package = Package(
             name: "Apple Podcasts RSS",
             dependencies: [
                 .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
             ]
         ),
         .target(
@@ -37,10 +37,10 @@ let package = Package(
             dependencies: [
                 .target(name: "Apple Podcasts RSS"),
                 .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "RFC 3986 Foundation Integration", package: "ietf-rfc-3986"),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
-                .product(name: "RFC 5322 Foundation Integration", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "IETF RFC 3986 Foundation Integration", package: "ietf-rfc-3986"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 5322 Foundation Integration", package: "ietf-rfc-5322"),
             ]
         ),
         .testTarget(
@@ -48,8 +48,8 @@ let package = Package(
             dependencies: [
                 .target(name: "Apple Podcasts RSS"),
                 .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
             ]
         ),
         .testTarget(
@@ -58,8 +58,8 @@ let package = Package(
                 .target(name: "Apple Podcasts RSS"),
                 .target(name: "Apple Podcasts RSS Foundation Integration"),
                 .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
             ]
         ),
     ],
