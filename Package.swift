@@ -19,6 +19,7 @@ let package = Package(
         ),
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/apple", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5322", branch: "main"),
@@ -27,6 +28,7 @@ let package = Package(
         .target(
             name: "Apple Podcasts RSS",
             dependencies: [
+                .product(name: "Apple", package: "apple"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
