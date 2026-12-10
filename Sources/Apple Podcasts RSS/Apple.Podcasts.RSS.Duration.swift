@@ -2,7 +2,7 @@ public import Cardinal
 
 extension Apple.Podcasts.RSS {
 
-    public struct Duration: Hashable, Sendable {
+    @frozen public struct Duration: Hashable, Sendable {
         public let hours: Cardinal?
         public let minutes: Cardinal
         public let seconds: Cardinal

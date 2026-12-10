@@ -1,6 +1,6 @@
 extension Apple.Podcasts.RSS {
 
-    public struct Category: Hashable, Sendable {
+    @frozen public struct Category: Hashable, Sendable {
         public let text: String
         public let subcategory: String?
 
