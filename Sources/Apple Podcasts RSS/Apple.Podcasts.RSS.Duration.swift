@@ -21,29 +21,43 @@ extension Apple.Podcasts.RSS {
         }
 
         public init(_ value: String) throws(Error) {
-            let components = value.utf8.split(separator: 0x3A, omittingEmptySubsequences: false)
-            guard components.count <= 3 else { throw .tooManyComponents(Cardinal(UInt(components.count))) }
-            let numbers = try components.map { (component: Substring.UTF8View) throws(Error) -> UInt in
-                try Self.number(component)
+            let count = value.utf8.count { $0 == 0x3A } + 1
+            guard count <= 3 else { throw .tooManyComponents(Cardinal(UInt(count))) }
+            var numbers: (first: UInt, second: UInt, third: UInt) = (0, 0, 0)
+            var remaining = value.utf8[...]
+            for position in 0..<count {
+                let colon = remaining.firstIndex(of: 0x3A) ?? remaining.endIndex
+                let number = try Self.number(remaining[..<colon])
+                switch position {
+                case 0: numbers.first = number
+                case 1: numbers.second = number
+                default: numbers.third = number
+                }
+                remaining = colon == remaining.endIndex ? remaining[colon...] : remaining[remaining.index(after: colon)...]
             }
-            let weights: [UInt] = [1, 60, 3600]
-            var total: UInt = 0
-            for (number, weight) in zip(numbers.reversed(), weights) {
-                let scaled = number.multipliedReportingOverflow(by: weight)
-                let sum = total.addingReportingOverflow(scaled.partialValue)
-                guard !scaled.overflow, !sum.overflow else { throw .invalidComponent(value) }
-                total = sum.partialValue
+            let (hours, minutes, seconds): (UInt, UInt, UInt) =
+                switch count {
+                case 1: (0, 0, numbers.first)
+                case 2: (0, numbers.first, numbers.second)
+                default: (numbers.first, numbers.second, numbers.third)
+                }
+            let hourSeconds = hours.multipliedReportingOverflow(by: 3600)
+            let minuteSeconds = minutes.multipliedReportingOverflow(by: 60)
+            let partial = hourSeconds.partialValue.addingReportingOverflow(minuteSeconds.partialValue)
+            let total = partial.partialValue.addingReportingOverflow(seconds)
+            guard !hourSeconds.overflow, !minuteSeconds.overflow, !partial.overflow, !total.overflow else {
+                throw .invalidComponent(value)
             }
             self =
-                switch numbers.count {
+                switch count {
                 case 1:
-                    Self(totalSeconds: Cardinal(numbers[0]))
+                    Self(totalSeconds: Cardinal(seconds))
 
                 case 2:
-                    Self(minutes: Cardinal(numbers[0]), seconds: Cardinal(numbers[1]))
+                    Self(minutes: Cardinal(minutes), seconds: Cardinal(seconds))
 
                 default:
-                    Self(hours: Cardinal(numbers[0]), minutes: Cardinal(numbers[1]), seconds: Cardinal(numbers[2]))
+                    Self(hours: Cardinal(hours), minutes: Cardinal(minutes), seconds: Cardinal(seconds))
                 }
         }
 
