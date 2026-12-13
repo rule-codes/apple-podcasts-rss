@@ -1,6 +1,6 @@
 # apple-podcasts-rss
 
-Use this package when you add Apple Podcasts' `itunes:` tags to an RSS feed as Swift values. Start from `Apple.Podcasts.RSS.Channel` and `Apple.Podcasts.RSS.Item`, with `Apple.Podcasts.RSS.Owner`, `Apple.Podcasts.RSS.Category` and `Apple.Podcasts.RSS.Duration`. The feed itself is `RSS.Channel` from rssboard-org-rss. For Foundation's `Codable`, add `Apple Podcasts RSS Foundation Integration`.
+Use this package when you add Apple Podcasts' `itunes:` tags to an RSS feed as Swift values. Start from `Apple.Podcasts.RSS.Channel` and `Apple.Podcasts.RSS.Item`, with `Apple.Podcasts.RSS.Owner`, `Apple.Podcasts.RSS.Category` and `Apple.Podcasts.RSS.Duration`. The feed itself is `RSS.Channel` from rss. For Foundation's `Codable`, add `Apple Podcasts RSS Foundation Integration`.
 
 ## Laws
 
