@@ -10,6 +10,7 @@ extension Apple.Podcasts.RSS.Channel: Encodable, Decodable {
         case image
         case categories
         case explicit
+        case block
         case type
         case subtitle
         case summary
@@ -25,6 +26,7 @@ extension Apple.Podcasts.RSS.Channel: Encodable, Decodable {
             categories: try container.decodeIfPresent([Apple.Podcasts.RSS.Category].self, forKey: .categories)
                 ?? [],
             explicit: try container.decodeIfPresent(Bool.self, forKey: .explicit),
+            block: try container.decodeIfPresent(Bool.self, forKey: .block),
             type: try container.decodeIfPresent(Apple.Podcasts.RSS.PodcastType.self, forKey: .type),
             subtitle: try container.decodeIfPresent(String.self, forKey: .subtitle),
             summary: try container.decodeIfPresent(String.self, forKey: .summary),
@@ -39,6 +41,7 @@ extension Apple.Podcasts.RSS.Channel: Encodable, Decodable {
         try container.encodeIfPresent(image, forKey: .image)
         try container.encode(categories, forKey: .categories)
         try container.encodeIfPresent(explicit, forKey: .explicit)
+        try container.encodeIfPresent(block, forKey: .block)
         try container.encodeIfPresent(type, forKey: .type)
         try container.encodeIfPresent(subtitle, forKey: .subtitle)
         try container.encodeIfPresent(summary, forKey: .summary)

@@ -13,16 +13,21 @@ let package = Package(
     ],
     products: [
         .library(name: "Apple Podcasts RSS", targets: ["Apple Podcasts RSS"]),
+        .library(name: "Apple Podcasts RSS XML", targets: ["Apple Podcasts RSS XML"]),
         .library(
             name: "Apple Podcasts RSS Foundation Integration",
             targets: ["Apple Podcasts RSS Foundation Integration"]
         ),
+    ],
+    traits: [
+        .trait(name: "W3CXML", description: "Apple Podcasts RSS XML: the itunes: tags as W3C XML elements")
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/apple", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5322", branch: "main"),
+        .package(url: "https://github.com/rule-codes/w3c-xml", branch: "main"),
     ],
     targets: [
         .target(
@@ -32,6 +37,16 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
+            ]
+        ),
+        .target(
+            name: "Apple Podcasts RSS XML",
+            dependencies: [
+                .target(name: "Apple Podcasts RSS"),
+                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "W3C XML", package: "w3c-xml"),
             ]
         ),
         .target(
@@ -52,6 +67,16 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
+            ]
+        ),
+        .testTarget(
+            name: "Apple Podcasts RSS XML Tests",
+            dependencies: [
+                .target(name: "Apple Podcasts RSS"),
+                .target(name: "Apple Podcasts RSS XML"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "W3C XML", package: "w3c-xml"),
             ]
         ),
         .testTarget(

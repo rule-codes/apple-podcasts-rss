@@ -14,6 +14,8 @@ extension Apple.Podcasts.RSS {
 
         public let explicit: Bool?
 
+        public let block: Bool?
+
         public let type: PodcastType?
 
         public let subtitle: String?
@@ -28,6 +30,7 @@ extension Apple.Podcasts.RSS {
             image: IETF.RFC.`3986`.URI? = nil,
             categories: [Category] = [],
             explicit: Bool? = nil,
+            block: Bool? = nil,
             type: PodcastType? = nil,
             subtitle: String? = nil,
             summary: String? = nil,
@@ -38,6 +41,7 @@ extension Apple.Podcasts.RSS {
             self.image = image
             self.categories = categories
             self.explicit = explicit
+            self.block = block
             self.type = type
             self.subtitle = subtitle
             self.summary = summary
