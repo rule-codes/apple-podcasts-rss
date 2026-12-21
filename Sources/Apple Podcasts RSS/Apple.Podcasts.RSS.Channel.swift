@@ -16,7 +16,7 @@ extension Apple.Podcasts.RSS {
 
         public let block: Bool?
 
-        public let type: PodcastType?
+        public let type: Kind?
 
         public let subtitle: String?
 
@@ -31,7 +31,7 @@ extension Apple.Podcasts.RSS {
             categories: [Category] = [],
             explicit: Bool? = nil,
             block: Bool? = nil,
-            type: PodcastType? = nil,
+            type: Kind? = nil,
             subtitle: String? = nil,
             summary: String? = nil,
             keywords: [String]? = nil

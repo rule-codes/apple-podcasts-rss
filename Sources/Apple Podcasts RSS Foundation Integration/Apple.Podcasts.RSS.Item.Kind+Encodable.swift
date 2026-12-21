@@ -1,17 +1,17 @@
 public import Apple_Podcasts_RSS
 
-extension Apple.Podcasts.RSS.PodcastType: Encodable, Decodable {
+extension Apple.Podcasts.RSS.Item.Kind: Encodable, Decodable {
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.singleValueContainer()
         let rawValue = try container.decode(String.self)
-        guard let podcastType = Apple.Podcasts.RSS.PodcastType(rawValue: rawValue) else {
+        guard let kind = Apple.Podcasts.RSS.Item.Kind(rawValue: rawValue) else {
             throw DecodingError.dataCorruptedError(
                 in: container,
-                debugDescription: "Podcast type must be episodic or serial, got \(rawValue)"
+                debugDescription: "Episode type must be full, trailer or bonus, got \(rawValue)"
             )
         }
-        self = podcastType
+        self = kind
     }
 
     public func encode(to encoder: any Encoder) throws {

@@ -4,11 +4,6 @@ import IETF_RFC_5322_Foundation_Integration
 
 extension Apple.Podcasts.RSS.Owner: Encodable, Decodable {
 
-    enum CodingKeys: String, CodingKey {
-        case name
-        case email
-    }
-
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.init(

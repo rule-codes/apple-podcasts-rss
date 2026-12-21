@@ -90,7 +90,7 @@ extension Apple.Podcasts.RSS.Duration {
         Cardinal(UInt(hours ?? .zero) * 3600 + UInt(minutes) * 60 + UInt(seconds))
     }
 
-    public var swiftDuration: Swift::Duration {
+    public var swift: Swift::Duration {
         .seconds(UInt(self.totalSeconds))
     }
 }

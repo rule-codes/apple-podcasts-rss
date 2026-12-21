@@ -3,12 +3,6 @@ internal import Cardinal
 
 extension Apple.Podcasts.RSS.Duration: Encodable, Decodable {
 
-    enum CodingKeys: String, CodingKey {
-        case hours
-        case minutes
-        case seconds
-    }
-
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.init(

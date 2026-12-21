@@ -34,13 +34,13 @@ extension `Apple Podcasts RSS Tests` {
         func `a podcast episode carries a duration, season and episode number`() throws {
             let episode = Apple.Podcasts.RSS.Item(
                 duration: Apple.Podcasts.RSS.Duration(hours: 0, minutes: 45, seconds: 30),
-                episodeType: .full,
+                kind: .full,
                 season: 1,
                 episode: 5
             )
 
             #expect(episode.duration?.totalSeconds == 2730)
-            #expect(episode.episodeType == .full)
+            #expect(episode.kind == .full)
             #expect(episode.season == 1)
             #expect(episode.episode == 5)
         }
@@ -63,7 +63,7 @@ extension `Apple Podcasts RSS Tests` {
             #expect(duration.hours == 1)
             #expect(duration.minutes == 1)
             #expect(duration.seconds == 5)
-            #expect(Apple.Podcasts.RSS.Duration(hours: 1, minutes: 30, seconds: 45).swiftDuration == .seconds(5445))
+            #expect(Apple.Podcasts.RSS.Duration(hours: 1, minutes: 30, seconds: 45).swift == .seconds(5445))
         }
     }
 }

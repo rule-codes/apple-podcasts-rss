@@ -39,7 +39,7 @@
             @Test func `an item writes only the tags it has`() throws {
                 let item = Apple.Podcasts.RSS.Item(
                     duration: Apple.Podcasts.RSS.Duration(hours: 0, minutes: 5, seconds: 7),
-                    episodeType: .trailer,
+                    kind: .trailer,
                     season: 1,
                     episode: 42
                 )

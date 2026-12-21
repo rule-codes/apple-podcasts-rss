@@ -5,28 +5,15 @@ import IETF_RFC_3986_Foundation_Integration
 
 extension Apple.Podcasts.RSS.Item: Encodable, Decodable {
 
-    enum CodingKeys: String, CodingKey {
-        case author
-        case duration
-        case explicit
-        case episodeType
-        case season
-        case episode
-        case title
-        case subtitle
-        case summary
-        case image
-    }
-
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.init(
             author: try container.decodeIfPresent(String.self, forKey: .author),
             duration: try container.decodeIfPresent(Apple.Podcasts.RSS.Duration.self, forKey: .duration),
             explicit: try container.decodeIfPresent(Bool.self, forKey: .explicit),
-            episodeType: try container.decodeIfPresent(
-                Apple.Podcasts.RSS.EpisodeType.self,
-                forKey: .episodeType
+            kind: try container.decodeIfPresent(
+                Apple.Podcasts.RSS.Item.Kind.self,
+                forKey: .kind
             ),
             season: try container.decodeIfPresent(UInt.self, forKey: .season).map(Cardinal.init),
             episode: try container.decodeIfPresent(UInt.self, forKey: .episode).map(Cardinal.init),
@@ -42,7 +29,7 @@ extension Apple.Podcasts.RSS.Item: Encodable, Decodable {
         try container.encodeIfPresent(author, forKey: .author)
         try container.encodeIfPresent(duration, forKey: .duration)
         try container.encodeIfPresent(explicit, forKey: .explicit)
-        try container.encodeIfPresent(episodeType, forKey: .episodeType)
+        try container.encodeIfPresent(kind, forKey: .kind)
         try container.encodeIfPresent(season.map(UInt.init), forKey: .season)
         try container.encodeIfPresent(episode.map(UInt.init), forKey: .episode)
         try container.encodeIfPresent(title, forKey: .title)

@@ -4,19 +4,6 @@ import IETF_RFC_3986_Foundation_Integration
 
 extension Apple.Podcasts.RSS.Channel: Encodable, Decodable {
 
-    enum CodingKeys: String, CodingKey {
-        case author
-        case owner
-        case image
-        case categories
-        case explicit
-        case block
-        case type
-        case subtitle
-        case summary
-        case keywords
-    }
-
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.init(
@@ -27,7 +14,7 @@ extension Apple.Podcasts.RSS.Channel: Encodable, Decodable {
                 ?? [],
             explicit: try container.decodeIfPresent(Bool.self, forKey: .explicit),
             block: try container.decodeIfPresent(Bool.self, forKey: .block),
-            type: try container.decodeIfPresent(Apple.Podcasts.RSS.PodcastType.self, forKey: .type),
+            type: try container.decodeIfPresent(Apple.Podcasts.RSS.Channel.Kind.self, forKey: .type),
             subtitle: try container.decodeIfPresent(String.self, forKey: .subtitle),
             summary: try container.decodeIfPresent(String.self, forKey: .summary),
             keywords: try container.decodeIfPresent([String].self, forKey: .keywords)

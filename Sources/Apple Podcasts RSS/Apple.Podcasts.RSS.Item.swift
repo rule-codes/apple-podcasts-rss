@@ -11,7 +11,7 @@ extension Apple.Podcasts.RSS {
 
         public let explicit: Bool?
 
-        public let episodeType: EpisodeType?
+        public let kind: Kind?
 
         public let season: Cardinal?
 
@@ -29,7 +29,7 @@ extension Apple.Podcasts.RSS {
             author: String? = nil,
             duration: Duration? = nil,
             explicit: Bool? = nil,
-            episodeType: EpisodeType? = nil,
+            kind: Kind? = nil,
             season: Cardinal? = nil,
             episode: Cardinal? = nil,
             title: String? = nil,
@@ -40,7 +40,7 @@ extension Apple.Podcasts.RSS {
             self.author = author
             self.duration = duration
             self.explicit = explicit
-            self.episodeType = episodeType
+            self.kind = kind
             self.season = season
             self.episode = episode
             self.title = title

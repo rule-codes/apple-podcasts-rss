@@ -35,7 +35,7 @@ extension `Codable Tests` {
         func `a podcast episode survives a JSON round trip`() throws {
             let episode = Apple.Podcasts.RSS.Item(
                 duration: Apple.Podcasts.RSS.Duration(hours: 1, minutes: 30, seconds: 45),
-                episodeType: .full,
+                kind: .full,
                 season: 1,
                 episode: 5
             )
