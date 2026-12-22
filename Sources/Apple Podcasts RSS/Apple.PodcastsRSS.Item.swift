@@ -3,7 +3,7 @@ public import IETF_RFC_3986
 
 extension Apple.PodcastsRSS {
 
-    @frozen public struct Item: Hashable, Sendable {
+    @frozen public struct Item: Hashable {
 
         public let author: String?
 

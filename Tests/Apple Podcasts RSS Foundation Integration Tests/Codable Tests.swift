@@ -32,6 +32,13 @@ extension `Codable Tests` {
         }
 
         @Test
+        func `a channel without categories decodes to none`() throws {
+            let channel = try JSONDecoder().decode(Apple.PodcastsRSS.Channel.self, from: Data("{}".utf8))
+
+            #expect(channel.categories.isEmpty)
+        }
+
+        @Test
         func `a podcast episode survives a JSON round trip`() throws {
             let episode = Apple.PodcastsRSS.Item(
                 duration: Apple.PodcastsRSS.Duration(hours: 1, minutes: 30, seconds: 45),

@@ -2,7 +2,7 @@ public import Cardinal
 
 extension Apple.PodcastsRSS {
 
-    @frozen public struct Duration: Hashable, Sendable {
+    @frozen public struct Duration: Hashable {
         public let hours: Cardinal?
         public let minutes: Cardinal
         public let seconds: Cardinal
@@ -24,7 +24,7 @@ extension Apple.PodcastsRSS {
             let count = value.utf8.count { $0 == 0x3A } + 1
             guard count <= 3 else { throw .tooManyComponents(Cardinal(UInt(count))) }
             var numbers: (first: UInt, second: UInt, third: UInt) = (0, 0, 0)
-            var remaining = value.utf8[...]
+            var remaining = value.utf8[value.utf8.startIndex...]
             for position in 0..<count {
                 let colon = remaining.firstIndex(of: 0x3A) ?? remaining.endIndex
                 let number = try Self.number(remaining[..<colon])

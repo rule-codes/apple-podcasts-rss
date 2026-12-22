@@ -51,13 +51,21 @@
                 )
             }
 
+            @Test func `a category without a subcategory is an empty element`() {
+                let category = Apple.PodcastsRSS.Category(text: "Arts")
+                #expect(
+                    Self.encoded([W3C.XML.Element(category)])
+                        == "<x xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\"><itunes:category text=\"Arts\"/></x>"
+                )
+            }
+
             static func encoded(_ elements: [W3C.XML.Element]) -> Swift.String {
                 let root = W3C.XML.Element(name: "x", content: elements.map(W3C.XML.Content.element), namespaces: [.itunes])
                 return Swift.String(decoding: W3C.XML.Document(root: root).encode(), as: UTF8.self)
             }
 
             @Test func `the namespace is Apple's podcast namespace`() {
-                #expect(W3C.XML.Namespace.itunes.description == "xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\"")
+                #expect(Self.encoded([]) == "<x xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\"/>")
             }
         }
     }
