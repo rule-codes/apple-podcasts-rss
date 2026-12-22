@@ -1,10 +1,47 @@
 # apple-podcasts-rss
 
-Use this package when you add Apple Podcasts' `itunes:` tags to an RSS feed as Swift values. Start from `Apple.Podcasts.RSS.Channel` and `Apple.Podcasts.RSS.Item`, with `Apple.Podcasts.RSS.Owner`, `Apple.Podcasts.RSS.Category` and `Apple.Podcasts.RSS.Duration`. The feed itself is `RSS.Channel` from rss. To write the tags as XML, add the `Apple Podcasts RSS XML` product, enable the trait `W3CXML`, and add `[W3C.XML.Element](channel)` to rss's channel element and `[W3C.XML.Element](item)` to each item element, with `W3C.XML.Namespace.itunes` declared on the root; without the trait the product is empty. For Foundation's `Codable`, add `Apple Podcasts RSS Foundation Integration`.
+Use this package when you add Apple Podcasts' itunes: tags to an RSS feed as Swift values.
 
-## Laws
+Class: standard.
 
-- `Apple.Podcasts.RSS.Duration.init(_:)` reads seconds, minutes:seconds or hours:minutes:seconds. A single number is a total of seconds and is split into hours, minutes and seconds, with hours nil below one hour. Two components leave hours nil. Empty components, anything other than ASCII digits, more than three components and totals that overflow `UInt` are refused.
-- `String(duration)` writes hours, minutes and seconds with two digits each, as `01:02:03`, and minutes and seconds alone when hours is nil.
-- `Apple Podcasts RSS XML` writes each tag only when present, with the `itunes` prefix: a channel as author, block, subtitle, summary, explicit, owner, type, keywords, image and categories, an item as author, subtitle, summary, explicit, duration, image, season, episode, title and episode type. Explicit is `true` or `false`, block is `Yes` or `No`, keywords are joined by commas, an image is an `href` attribute, an owner's email is its address only, and a subcategory is an `itunes:category` inside its category.
-- With `Apple Podcasts RSS Foundation Integration`, an `Apple.Podcasts.RSS.Duration` encodes as an object with `hours`, `minutes` and `seconds`, not as the iTunes text form.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/apple-podcasts-rss", branch: "main")`
+- `.product(name: "Apple Podcasts RSS", package: "apple-podcasts-rss")`
+- `.product(name: "Apple Podcasts RSS XML", package: "apple-podcasts-rss")`
+- `.product(name: "Apple Podcasts RSS Foundation Integration", package: "apple-podcasts-rss")`
+
+## Products
+
+- `Apple Podcasts RSS` (library)
+- `Apple Podcasts RSS XML` (library)
+- `Apple Podcasts RSS Foundation Integration` (library)
+
+## Traits
+
+- `W3CXML`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### Apple_Podcasts_RSS
+
+- `Apple.Podcasts` (enum)
+- `Apple.Podcasts.RSS` (enum)
+- `Apple.Podcasts.RSS.Category` (struct)
+- `Apple.Podcasts.RSS.Channel` (struct)
+- `Apple.Podcasts.RSS.Channel.Kind` (enum)
+- `Apple.Podcasts.RSS.Duration` (struct)
+- `Apple.Podcasts.RSS.Duration.Error` (enum)
+- `Apple.Podcasts.RSS.Item` (struct)
+- `Apple.Podcasts.RSS.Item.Kind` (enum)
+- `Apple.Podcasts.RSS.Owner` (struct)
