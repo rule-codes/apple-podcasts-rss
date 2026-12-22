@@ -1,7 +1,7 @@
 public import Cardinal
 public import IETF_RFC_3986
 
-extension Apple.Podcasts.RSS {
+extension Apple.PodcastsRSS {
 
     @frozen public struct Item: Hashable, Sendable {
 

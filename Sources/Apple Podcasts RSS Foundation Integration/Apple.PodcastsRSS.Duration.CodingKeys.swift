@@ -1,6 +1,6 @@
 import Apple_Podcasts_RSS
 
-extension Apple.Podcasts.RSS.Duration {
+extension Apple.PodcastsRSS.Duration {
 
     enum CodingKeys: String, CodingKey {
         case hours

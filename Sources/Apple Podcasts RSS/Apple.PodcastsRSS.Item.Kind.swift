@@ -1,4 +1,4 @@
-extension Apple.Podcasts.RSS.Item {
+extension Apple.PodcastsRSS.Item {
 
     @frozen public enum Kind: String, Hashable, Sendable {
         case full

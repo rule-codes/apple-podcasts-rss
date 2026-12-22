@@ -1,4 +1,4 @@
-extension Apple.Podcasts.RSS {
+extension Apple.PodcastsRSS {
 
     @frozen public struct Category: Hashable, Sendable {
         public let text: String

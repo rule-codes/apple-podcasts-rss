@@ -1,6 +1,6 @@
 public import IETF_RFC_5322
 
-extension Apple.Podcasts.RSS {
+extension Apple.PodcastsRSS {
 
     @frozen public struct Owner: Hashable, Sendable {
         public let name: String

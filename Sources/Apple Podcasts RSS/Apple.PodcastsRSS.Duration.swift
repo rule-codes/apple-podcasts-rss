@@ -1,6 +1,6 @@
 public import Cardinal
 
-extension Apple.Podcasts.RSS {
+extension Apple.PodcastsRSS {
 
     @frozen public struct Duration: Hashable, Sendable {
         public let hours: Cardinal?
@@ -67,7 +67,7 @@ extension Apple.Podcasts.RSS {
     }
 }
 
-extension Apple.Podcasts.RSS.Duration {
+extension Apple.PodcastsRSS.Duration {
     private static func number(_ component: Substring.UTF8View) throws(Error) -> UInt {
         guard !component.isEmpty, component.allSatisfy({ (0x30...0x39).contains($0) }) else {
             throw .invalidComponent(String(decoding: component, as: UTF8.self))
@@ -85,7 +85,7 @@ extension Apple.Podcasts.RSS.Duration {
     }
 }
 
-extension Apple.Podcasts.RSS.Duration {
+extension Apple.PodcastsRSS.Duration {
     public var totalSeconds: Cardinal {
         Cardinal(UInt(hours ?? .zero) * 3600 + UInt(minutes) * 60 + UInt(seconds))
     }
@@ -95,7 +95,7 @@ extension Apple.Podcasts.RSS.Duration {
     }
 }
 
-extension Apple.Podcasts.RSS.Duration: ExpressibleByIntegerLiteral {
+extension Apple.PodcastsRSS.Duration: ExpressibleByIntegerLiteral {
 
     public init(integerLiteral value: UInt) {
         self.init(totalSeconds: Cardinal(value))

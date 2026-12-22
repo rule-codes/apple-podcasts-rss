@@ -3,16 +3,16 @@ internal import Cardinal
 internal import IETF_RFC_3986
 import IETF_RFC_3986_Foundation_Integration
 
-extension Apple.Podcasts.RSS.Item: Encodable, Decodable {
+extension Apple.PodcastsRSS.Item: Encodable, Decodable {
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.init(
             author: try container.decodeIfPresent(String.self, forKey: .author),
-            duration: try container.decodeIfPresent(Apple.Podcasts.RSS.Duration.self, forKey: .duration),
+            duration: try container.decodeIfPresent(Apple.PodcastsRSS.Duration.self, forKey: .duration),
             explicit: try container.decodeIfPresent(Bool.self, forKey: .explicit),
             kind: try container.decodeIfPresent(
-                Apple.Podcasts.RSS.Item.Kind.self,
+                Apple.PodcastsRSS.Item.Kind.self,
                 forKey: .kind
             ),
             season: try container.decodeIfPresent(UInt.self, forKey: .season).map(Cardinal.init),

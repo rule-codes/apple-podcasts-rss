@@ -1,6 +1,6 @@
 import Apple_Podcasts_RSS
 
-extension Apple.Podcasts.RSS.Item {
+extension Apple.PodcastsRSS.Item {
 
     enum CodingKeys: String, CodingKey {
         case author

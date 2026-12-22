@@ -11,11 +11,11 @@
     extension `XML Tests` {
         @Suite struct `The itunes tags written as XML` {
             @Test func `a channel writes its tags in order, an image as href and a subcategory nested`() throws {
-                let channel = Apple.Podcasts.RSS.Channel(
+                let channel = Apple.PodcastsRSS.Channel(
                     author: "A & B",
-                    owner: Apple.Podcasts.RSS.Owner(name: "A", email: try IETF.RFC.`5322`.Mailbox("a@example.com")),
+                    owner: Apple.PodcastsRSS.Owner(name: "A", email: try IETF.RFC.`5322`.Mailbox("a@example.com")),
                     image: try IETF.RFC.`3986`.URI("https://example.com/art.jpg"),
-                    categories: [Apple.Podcasts.RSS.Category(text: "Technology", subcategory: "Software How-To")],
+                    categories: [Apple.PodcastsRSS.Category(text: "Technology", subcategory: "Software How-To")],
                     explicit: false,
                     block: false,
                     type: .episodic,
@@ -37,8 +37,8 @@
             }
 
             @Test func `an item writes only the tags it has`() throws {
-                let item = Apple.Podcasts.RSS.Item(
-                    duration: Apple.Podcasts.RSS.Duration(hours: 0, minutes: 5, seconds: 7),
+                let item = Apple.PodcastsRSS.Item(
+                    duration: Apple.PodcastsRSS.Duration(hours: 0, minutes: 5, seconds: 7),
                     kind: .trailer,
                     season: 1,
                     episode: 42

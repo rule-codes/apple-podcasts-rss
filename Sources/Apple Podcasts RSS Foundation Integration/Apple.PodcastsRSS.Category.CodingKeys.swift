@@ -1,6 +1,6 @@
 import Apple_Podcasts_RSS
 
-extension Apple.Podcasts.RSS.Category {
+extension Apple.PodcastsRSS.Category {
 
     enum CodingKeys: String, CodingKey {
         case text

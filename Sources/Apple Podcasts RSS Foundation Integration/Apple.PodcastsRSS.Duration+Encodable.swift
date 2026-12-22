@@ -1,7 +1,7 @@
 public import Apple_Podcasts_RSS
 internal import Cardinal
 
-extension Apple.Podcasts.RSS.Duration: Encodable, Decodable {
+extension Apple.PodcastsRSS.Duration: Encodable, Decodable {
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)

@@ -1,5 +1,5 @@
 extension String {
-    public init(_ duration: Apple.Podcasts.RSS.Duration) {
+    public init(_ duration: Apple.PodcastsRSS.Duration) {
         let minutes = Self.twoDigits(UInt(duration.minutes))
         let seconds = Self.twoDigits(UInt(duration.seconds))
         guard let hours = duration.hours else {

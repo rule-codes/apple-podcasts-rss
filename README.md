@@ -35,13 +35,12 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ### Apple_Podcasts_RSS
 
-- `Apple.Podcasts` (enum)
-- `Apple.Podcasts.RSS` (enum)
-- `Apple.Podcasts.RSS.Category` (struct)
-- `Apple.Podcasts.RSS.Channel` (struct)
-- `Apple.Podcasts.RSS.Channel.Kind` (enum)
-- `Apple.Podcasts.RSS.Duration` (struct)
-- `Apple.Podcasts.RSS.Duration.Error` (enum)
-- `Apple.Podcasts.RSS.Item` (struct)
-- `Apple.Podcasts.RSS.Item.Kind` (enum)
-- `Apple.Podcasts.RSS.Owner` (struct)
+- `Apple.PodcastsRSS` (enum)
+- `Apple.PodcastsRSS.Category` (struct)
+- `Apple.PodcastsRSS.Channel` (struct)
+- `Apple.PodcastsRSS.Channel.Kind` (enum)
+- `Apple.PodcastsRSS.Duration` (struct)
+- `Apple.PodcastsRSS.Duration.Error` (enum)
+- `Apple.PodcastsRSS.Item` (struct)
+- `Apple.PodcastsRSS.Item.Kind` (enum)
+- `Apple.PodcastsRSS.Owner` (struct)

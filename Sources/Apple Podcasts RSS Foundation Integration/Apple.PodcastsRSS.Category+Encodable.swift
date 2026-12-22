@@ -1,6 +1,6 @@
 public import Apple_Podcasts_RSS
 
-extension Apple.Podcasts.RSS.Category: Encodable, Decodable {
+extension Apple.PodcastsRSS.Category: Encodable, Decodable {
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)

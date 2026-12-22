@@ -6,7 +6,7 @@
     public import W3C_XML
 
     extension [W3C.XML.Element] {
-        public init(_ channel: Apple.Podcasts.RSS.Channel) {
+        public init(_ channel: Apple.PodcastsRSS.Channel) {
             var elements: [W3C.XML.Element?] = [
                 channel.author.map { W3C.XML.Element(itunes: "author", $0) },
                 channel.block.map { W3C.XML.Element(itunes: "block", $0 ? "Yes" : "No") },
@@ -22,7 +22,7 @@
             self = elements.compactMap(\.self)
         }
 
-        public init(_ item: Apple.Podcasts.RSS.Item) {
+        public init(_ item: Apple.PodcastsRSS.Item) {
             let elements: [W3C.XML.Element?] = [
                 item.author.map { W3C.XML.Element(itunes: "author", $0) },
                 item.subtitle.map { W3C.XML.Element(itunes: "subtitle", $0) },

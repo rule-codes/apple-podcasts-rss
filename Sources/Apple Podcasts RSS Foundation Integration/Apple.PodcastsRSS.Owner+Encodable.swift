@@ -2,7 +2,7 @@ public import Apple_Podcasts_RSS
 internal import IETF_RFC_5322
 import IETF_RFC_5322_Foundation_Integration
 
-extension Apple.Podcasts.RSS.Owner: Encodable, Decodable {
+extension Apple.PodcastsRSS.Owner: Encodable, Decodable {
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)

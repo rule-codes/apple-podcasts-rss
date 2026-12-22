@@ -6,7 +6,7 @@
     public import W3C_XML
 
     extension W3C.XML.Element {
-        public init(_ owner: Apple.Podcasts.RSS.Owner) {
+        public init(_ owner: Apple.PodcastsRSS.Owner) {
             self.init(
                 name: W3C.XML.Name(local: "owner", prefix: "itunes"),
                 content: [
@@ -16,7 +16,7 @@
             )
         }
 
-        public init(_ category: Apple.Podcasts.RSS.Category) {
+        public init(_ category: Apple.PodcastsRSS.Category) {
             self.init(
                 name: W3C.XML.Name(local: "category", prefix: "itunes"),
                 attributes: [W3C.XML.Attribute(name: "text", value: category.text)],
