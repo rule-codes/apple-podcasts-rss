@@ -64,7 +64,6 @@ let package = Package(
             name: "Apple Podcasts RSS Tests",
             dependencies: [
                 .target(name: "Apple Podcasts RSS"),
-                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
             ]
@@ -84,7 +83,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Apple Podcasts RSS"),
                 .target(name: "Apple Podcasts RSS Foundation Integration"),
-                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
             ]
