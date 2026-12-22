@@ -73,9 +73,9 @@ let package = Package(
             dependencies: [
                 .target(name: "Apple Podcasts RSS"),
                 .target(name: "Apple Podcasts RSS XML"),
-                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
-                .product(name: "W3C XML", package: "w3c-xml"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["W3CXML"])),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322", condition: .when(traits: ["W3CXML"])),
+                .product(name: "W3C XML", package: "w3c-xml", condition: .when(traits: ["W3CXML"])),
             ]
         ),
         .testTarget(
