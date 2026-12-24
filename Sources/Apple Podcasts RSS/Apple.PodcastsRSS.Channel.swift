@@ -1,51 +1,39 @@
 public import IETF_RFC_3986
+import Product_Macro
 
 extension Apple.PodcastsRSS {
 
+    @Memberwise
     @frozen public struct Channel: Hashable {
 
+        @Default(nil)
         public let author: String?
 
+        @Default(nil)
         public let owner: Owner?
 
+        @Default(nil)
         public let image: IETF.RFC.`3986`.URI?
 
+        @Default([])
         public let categories: [Category]
 
+        @Default(nil)
         public let explicit: Bool?
 
+        @Default(nil)
         public let block: Bool?
 
+        @Default(nil)
         public let type: Kind?
 
+        @Default(nil)
         public let subtitle: String?
 
+        @Default(nil)
         public let summary: String?
 
+        @Default(nil)
         public let keywords: [String]?
-
-        public init(
-            author: String? = nil,
-            owner: Owner? = nil,
-            image: IETF.RFC.`3986`.URI? = nil,
-            categories: [Category] = [],
-            explicit: Bool? = nil,
-            block: Bool? = nil,
-            type: Kind? = nil,
-            subtitle: String? = nil,
-            summary: String? = nil,
-            keywords: [String]? = nil
-        ) {
-            self.author = author
-            self.owner = owner
-            self.image = image
-            self.categories = categories
-            self.explicit = explicit
-            self.block = block
-            self.type = type
-            self.subtitle = subtitle
-            self.summary = summary
-            self.keywords = keywords
-        }
     }
 }
