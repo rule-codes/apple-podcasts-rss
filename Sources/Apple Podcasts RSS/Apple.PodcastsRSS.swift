@@ -1,3 +1,3 @@
 extension Apple {
-    @frozen public enum PodcastsRSS {}
+    public enum PodcastsRSS {}
 }
