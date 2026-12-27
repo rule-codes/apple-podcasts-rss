@@ -10,8 +10,7 @@ extension Apple.PodcastsRSS.Channel: Encodable, Decodable {
             author: try container.decodeIfPresent(String.self, forKey: .author),
             owner: try container.decodeIfPresent(Apple.PodcastsRSS.Owner.self, forKey: .owner),
             image: try container.decodeIfPresent(IETF.RFC.`3986`.URI.self, forKey: .image),
-            categories: try container.decodeIfPresent([Apple.PodcastsRSS.Category].self, forKey: .categories)
-                ?? [],
+            categories: try container.decodeIfPresent([Apple.PodcastsRSS.Category].self, forKey: .categories) ?? [],
             explicit: try container.decodeIfPresent(Bool.self, forKey: .explicit),
             block: try container.decodeIfPresent(Bool.self, forKey: .block),
             type: try container.decodeIfPresent(Apple.PodcastsRSS.Channel.Kind.self, forKey: .type),
@@ -23,15 +22,15 @@ extension Apple.PodcastsRSS.Channel: Encodable, Decodable {
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encodeIfPresent(author, forKey: .author)
-        try container.encodeIfPresent(owner, forKey: .owner)
-        try container.encodeIfPresent(image, forKey: .image)
+        if let author { try container.encode(author, forKey: .author) }
+        if let owner { try container.encode(owner, forKey: .owner) }
+        if let image { try container.encode(image, forKey: .image) }
         try container.encode(categories, forKey: .categories)
-        try container.encodeIfPresent(explicit, forKey: .explicit)
-        try container.encodeIfPresent(block, forKey: .block)
-        try container.encodeIfPresent(type, forKey: .type)
-        try container.encodeIfPresent(subtitle, forKey: .subtitle)
-        try container.encodeIfPresent(summary, forKey: .summary)
-        try container.encodeIfPresent(keywords, forKey: .keywords)
+        if let explicit { try container.encode(explicit, forKey: .explicit) }
+        if let block { try container.encode(block, forKey: .block) }
+        if let type { try container.encode(type, forKey: .type) }
+        if let subtitle { try container.encode(subtitle, forKey: .subtitle) }
+        if let summary { try container.encode(summary, forKey: .summary) }
+        if let keywords { try container.encode(keywords, forKey: .keywords) }
     }
 }

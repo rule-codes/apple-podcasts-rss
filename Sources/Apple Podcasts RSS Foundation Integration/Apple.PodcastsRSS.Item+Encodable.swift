@@ -11,10 +11,7 @@ extension Apple.PodcastsRSS.Item: Encodable, Decodable {
             author: try container.decodeIfPresent(String.self, forKey: .author),
             duration: try container.decodeIfPresent(Apple.PodcastsRSS.Duration.self, forKey: .duration),
             explicit: try container.decodeIfPresent(Bool.self, forKey: .explicit),
-            kind: try container.decodeIfPresent(
-                Apple.PodcastsRSS.Item.Kind.self,
-                forKey: .kind
-            ),
+            kind: try container.decodeIfPresent(Apple.PodcastsRSS.Item.Kind.self, forKey: .kind),
             season: try container.decodeIfPresent(UInt.self, forKey: .season).map(Cardinal.init),
             episode: try container.decodeIfPresent(UInt.self, forKey: .episode).map(Cardinal.init),
             title: try container.decodeIfPresent(String.self, forKey: .title),
@@ -26,15 +23,15 @@ extension Apple.PodcastsRSS.Item: Encodable, Decodable {
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encodeIfPresent(author, forKey: .author)
-        try container.encodeIfPresent(duration, forKey: .duration)
-        try container.encodeIfPresent(explicit, forKey: .explicit)
-        try container.encodeIfPresent(kind, forKey: .kind)
-        try container.encodeIfPresent(season.map(UInt.init), forKey: .season)
-        try container.encodeIfPresent(episode.map(UInt.init), forKey: .episode)
-        try container.encodeIfPresent(title, forKey: .title)
-        try container.encodeIfPresent(subtitle, forKey: .subtitle)
-        try container.encodeIfPresent(summary, forKey: .summary)
-        try container.encodeIfPresent(image, forKey: .image)
+        if let author { try container.encode(author, forKey: .author) }
+        if let duration { try container.encode(duration, forKey: .duration) }
+        if let explicit { try container.encode(explicit, forKey: .explicit) }
+        if let kind { try container.encode(kind, forKey: .kind) }
+        if let season { try container.encode(UInt(season), forKey: .season) }
+        if let episode { try container.encode(UInt(episode), forKey: .episode) }
+        if let title { try container.encode(title, forKey: .title) }
+        if let subtitle { try container.encode(subtitle, forKey: .subtitle) }
+        if let summary { try container.encode(summary, forKey: .summary) }
+        if let image { try container.encode(image, forKey: .image) }
     }
 }

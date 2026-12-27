@@ -13,6 +13,6 @@ extension Apple.PodcastsRSS.Category: Encodable, Decodable {
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(text, forKey: .text)
-        try container.encodeIfPresent(subcategory, forKey: .subcategory)
+        if let subcategory { try container.encode(subcategory, forKey: .subcategory) }
     }
 }

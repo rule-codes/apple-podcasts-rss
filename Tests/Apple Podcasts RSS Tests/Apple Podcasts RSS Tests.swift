@@ -33,7 +33,7 @@ extension `Apple Podcasts RSS Tests` {
         @Test
         func `a podcast episode carries a duration, season and episode number`() throws {
             let episode = Apple.PodcastsRSS.Item(
-                duration: Apple.PodcastsRSS.Duration(hours: 0, minutes: 45, seconds: 30),
+                duration: try Apple.PodcastsRSS.Duration(hours: 0, minutes: 45, seconds: 30),
                 kind: .full,
                 season: 1,
                 episode: 5
@@ -57,13 +57,13 @@ extension `Apple Podcasts RSS Tests` {
 
         @available(macOS 13, iOS 16, tvOS 16, watchOS 9, *)
         @Test
-        func `a duration converts to and from a Swift duration`() {
-            let duration = Apple.PodcastsRSS.Duration(Swift::Duration.seconds(3665))
+        func `a duration converts to and from a Swift duration`() throws {
+            let duration = try Apple.PodcastsRSS.Duration(Swift::Duration.seconds(3665))
 
             #expect(duration.hours == 1)
             #expect(duration.minutes == 1)
             #expect(duration.seconds == 5)
-            #expect(Apple.PodcastsRSS.Duration(hours: 1, minutes: 30, seconds: 45).swift == .seconds(5445))
+            #expect(try Apple.PodcastsRSS.Duration(hours: 1, minutes: 30, seconds: 45).swift == .seconds(5445))
         }
     }
 }

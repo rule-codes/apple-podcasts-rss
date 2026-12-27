@@ -38,7 +38,7 @@
 
             @Test func `an item writes only the tags it has`() throws {
                 let item = Apple.PodcastsRSS.Item(
-                    duration: Apple.PodcastsRSS.Duration(hours: 0, minutes: 5, seconds: 7),
+                    duration: try Apple.PodcastsRSS.Duration(hours: 0, minutes: 5, seconds: 7),
                     kind: .trailer,
                     season: 1,
                     episode: 42
@@ -49,6 +49,40 @@
                         == "<x xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\"><itunes:duration>00:05:07</itunes:duration><itunes:season>1</itunes:season>"
                         + "<itunes:episode>42</itunes:episode><itunes:episodeType>trailer</itunes:episodeType></x>"
                 )
+            }
+
+            @Test func `an item writes every tag in order`() throws {
+                let item = Apple.PodcastsRSS.Item(
+                    author: "A",
+                    duration: try Apple.PodcastsRSS.Duration(minutes: 5, seconds: 7),
+                    explicit: true,
+                    kind: .full,
+                    season: 1,
+                    episode: 2,
+                    title: "T",
+                    subtitle: "Short",
+                    summary: "Long",
+                    image: try IETF.RFC.`3986`.URI("https://example.com/art.jpg")
+                )
+                #expect(
+                    Self.encoded([W3C.XML.Element](item))
+                        == "<x xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\"><itunes:author>A</itunes:author>"
+                        + "<itunes:subtitle>Short</itunes:subtitle><itunes:summary>Long</itunes:summary><itunes:explicit>true</itunes:explicit>"
+                        + "<itunes:duration>05:07</itunes:duration><itunes:image href=\"https://example.com/art.jpg\"/><itunes:season>1</itunes:season>"
+                        + "<itunes:episode>2</itunes:episode><itunes:title>T</itunes:title><itunes:episodeType>full</itunes:episodeType></x>"
+                )
+                #expect(
+                    Self.encoded([W3C.XML.Element](Apple.PodcastsRSS.Item(explicit: false)))
+                        == "<x xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\"><itunes:explicit>false</itunes:explicit></x>"
+                )
+            }
+
+            @Test func `a blocked, explicit channel says Yes and true, and an empty one writes nothing`() {
+                #expect(
+                    Self.encoded([W3C.XML.Element](Apple.PodcastsRSS.Channel(explicit: true, block: true)))
+                        == "<x xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\"><itunes:block>Yes</itunes:block><itunes:explicit>true</itunes:explicit></x>"
+                )
+                #expect([W3C.XML.Element](Apple.PodcastsRSS.Item()).isEmpty)
             }
 
             @Test func `a category without a subcategory is an empty element`() {

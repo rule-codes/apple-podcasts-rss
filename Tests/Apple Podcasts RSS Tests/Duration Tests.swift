@@ -68,13 +68,14 @@ extension `Duration Tests` {
 
 extension `Duration Tests` {
     @Suite struct `A duration written as text` {
-        @Test func `hours, minutes and seconds take two digits each`() {
-            #expect(String(Apple.PodcastsRSS.Duration(hours: 0, minutes: 5, seconds: 7)) == "00:05:07")
-            #expect(String(Apple.PodcastsRSS.Duration(hours: 12, minutes: 30, seconds: 45)) == "12:30:45")
+        @Test func `hours, minutes and seconds take two digits each`() throws {
+            #expect(try String(Apple.PodcastsRSS.Duration(hours: 0, minutes: 5, seconds: 7)) == "00:05:07")
+            #expect(try String(Apple.PodcastsRSS.Duration(hours: 12, minutes: 30, seconds: 45)) == "12:30:45")
+            #expect(try String(Apple.PodcastsRSS.Duration(hours: 10, minutes: 9, seconds: 10)) == "10:09:10")
         }
 
-        @Test func `a duration without hours is minutes and seconds`() {
-            #expect(String(Apple.PodcastsRSS.Duration(minutes: 3, seconds: 9)) == "03:09")
+        @Test func `a duration without hours is minutes and seconds`() throws {
+            #expect(try String(Apple.PodcastsRSS.Duration(minutes: 3, seconds: 9)) == "03:09")
         }
     }
 }
