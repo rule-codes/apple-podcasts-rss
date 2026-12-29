@@ -23,7 +23,7 @@
                     summary: "Long",
                     keywords: ["swift", "ios"]
                 )
-                let written = Self.encoded([W3C.XML.Element](channel))
+                let written = try Self.encoded([W3C.XML.Element](channel))
                 #expect(
                     written
                         == "<x xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\"><itunes:author>A &amp; B</itunes:author><itunes:block>No</itunes:block>"
@@ -43,7 +43,7 @@
                     season: 1,
                     episode: 42
                 )
-                let written = Self.encoded([W3C.XML.Element](item))
+                let written = try Self.encoded([W3C.XML.Element](item))
                 #expect(
                     written
                         == "<x xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\"><itunes:duration>00:05:07</itunes:duration><itunes:season>1</itunes:season>"
@@ -65,41 +65,41 @@
                     image: try IETF.RFC.`3986`.URI("https://example.com/art.jpg")
                 )
                 #expect(
-                    Self.encoded([W3C.XML.Element](item))
+                    try Self.encoded([W3C.XML.Element](item))
                         == "<x xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\"><itunes:author>A</itunes:author>"
                         + "<itunes:subtitle>Short</itunes:subtitle><itunes:summary>Long</itunes:summary><itunes:explicit>true</itunes:explicit>"
                         + "<itunes:duration>05:07</itunes:duration><itunes:image href=\"https://example.com/art.jpg\"/><itunes:season>1</itunes:season>"
                         + "<itunes:episode>2</itunes:episode><itunes:title>T</itunes:title><itunes:episodeType>full</itunes:episodeType></x>"
                 )
                 #expect(
-                    Self.encoded([W3C.XML.Element](Apple.PodcastsRSS.Item(explicit: false)))
+                    try Self.encoded([W3C.XML.Element](Apple.PodcastsRSS.Item(explicit: false)))
                         == "<x xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\"><itunes:explicit>false</itunes:explicit></x>"
                 )
             }
 
-            @Test func `a blocked, explicit channel says Yes and true, and an empty one writes nothing`() {
+            @Test func `a blocked, explicit channel says Yes and true, and an empty one writes nothing`() throws {
                 #expect(
-                    Self.encoded([W3C.XML.Element](Apple.PodcastsRSS.Channel(explicit: true, block: true)))
+                    try Self.encoded([W3C.XML.Element](Apple.PodcastsRSS.Channel(explicit: true, block: true)))
                         == "<x xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\"><itunes:block>Yes</itunes:block><itunes:explicit>true</itunes:explicit></x>"
                 )
                 #expect([W3C.XML.Element](Apple.PodcastsRSS.Item()).isEmpty)
             }
 
-            @Test func `a category without a subcategory is an empty element`() {
+            @Test func `a category without a subcategory is an empty element`() throws {
                 let category = Apple.PodcastsRSS.Category(text: "Arts")
                 #expect(
-                    Self.encoded([W3C.XML.Element(category)])
+                    try Self.encoded([W3C.XML.Element(category)])
                         == "<x xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\"><itunes:category text=\"Arts\"/></x>"
                 )
             }
 
-            static func encoded(_ elements: [W3C.XML.Element]) -> Swift.String {
+            static func encoded(_ elements: [W3C.XML.Element]) throws -> Swift.String {
                 let root = W3C.XML.Element(name: "x", content: elements.map(W3C.XML.Content.element), namespaces: [.itunes])
-                return Swift.String(decoding: W3C.XML.Document(root: root).encode(), as: UTF8.self)
+                return Swift.String(decoding: try W3C.XML.Document(root: root).encode(), as: UTF8.self)
             }
 
-            @Test func `the namespace is Apple's podcast namespace`() {
-                #expect(Self.encoded([]) == "<x xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\"/>")
+            @Test func `the namespace is Apple's podcast namespace`() throws {
+                #expect(try Self.encoded([]) == "<x xmlns:itunes=\"http://www.itunes.com/dtds/podcast-1.0.dtd\"/>")
             }
         }
     }
