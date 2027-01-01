@@ -1,154 +1,154 @@
 [
   {
     "place": "Sources/Apple Podcasts RSS Foundation Integration/Apple.PodcastsRSS.Category+Encodable.swift init unseen",
-    "digest": "d60ad50eaea0743b-011efb818ef2e2f5",
+    "digest": "16fa50d6955f194e-2552672023a24010",
     "claim": "safe",
     "reason": "decodeIfPresent(_:forKey:) takes every type and every key, and gives nil for a key that is missing or null. It is handed String.self and the key subcategory, a case of CodingKeys in this target. A value that is no String throws. Written with contains, decodeNil and decode the tool sees the proof, but decoding was a fifth slower.",
     "writer": 9681
   },
   {
     "place": "Sources/Apple Podcasts RSS Foundation Integration/Apple.PodcastsRSS.Channel+Encodable.swift init unseen",
-    "digest": "714e2432814b86aa-7e0d9fc4b9ce750a",
+    "digest": "60f87a42b07a6b2d-5a0a2dd0df1bd16c",
     "claim": "safe",
     "reason": "decodeIfPresent(_:forKey:) takes every type and every key, and gives nil for a key that is missing or null. It is handed String.self and the key author, a case of CodingKeys in this target. A value that is no String throws. Written with contains, decodeNil and decode the tool sees the proof, but decoding was a fifth slower.",
     "writer": 9681
   },
   {
     "place": "Sources/Apple Podcasts RSS Foundation Integration/Apple.PodcastsRSS.Channel+Encodable.swift init unseen",
-    "digest": "3ec15d11ac6e6a00-7e0d9fc4b9ce750a",
+    "digest": "29ee0c6a6c7e912e-5a0a2dd0df1bd16c",
     "claim": "safe",
     "reason": "decodeIfPresent(_:forKey:) takes every type and every key, and gives nil for a key that is missing or null. It is handed Apple.PodcastsRSS.Owner.self and the key owner, a case of CodingKeys in this target. A value that is there is read by Owner.init(from:) of this package, which throws where it does not fit. Written with contains, decodeNil and decode the tool sees the proof, but decoding was a fifth slower.",
     "writer": 9681
   },
   {
     "place": "Sources/Apple Podcasts RSS Foundation Integration/Apple.PodcastsRSS.Channel+Encodable.swift init unseen",
-    "digest": "7e95fd235cee5b6b-7e0d9fc4b9ce750a",
+    "digest": "0e421fdd347e9ee0-5a0a2dd0df1bd16c",
     "claim": "safe",
     "reason": "decodeIfPresent(_:forKey:) takes every type and every key, and gives nil for a key that is missing or null. It is handed IETF.RFC.`3986`.URI.self and the key image, a case of CodingKeys in this target. A value that is there is read by the decoding initializer of the URI, which throws where it does not fit and is judged in its own package. Written with contains, decodeNil and decode the tool sees the proof, but decoding was a fifth slower.",
     "writer": 9681
   },
   {
     "place": "Sources/Apple Podcasts RSS Foundation Integration/Apple.PodcastsRSS.Channel+Encodable.swift init unseen",
-    "digest": "302dbcd158999ae9-7e0d9fc4b9ce750a",
+    "digest": "2ad6c68309d85afc-5a0a2dd0df1bd16c",
     "claim": "safe",
     "reason": "decodeIfPresent(_:forKey:) takes every type and every key, and gives nil for a key that is missing or null. It is handed [Apple.PodcastsRSS.Category].self and the key categories, a case of CodingKeys in this target. A value that is there is read by Category.init(from:) of this package, which throws where it does not fit. Written with contains, decodeNil and decode the tool sees the proof, but decoding was a fifth slower.",
     "writer": 9681
   },
   {
     "place": "Sources/Apple Podcasts RSS Foundation Integration/Apple.PodcastsRSS.Channel+Encodable.swift init unseen",
-    "digest": "c74129b5a3d722ec-7e0d9fc4b9ce750a",
+    "digest": "150186e1732ec274-5a0a2dd0df1bd16c",
     "claim": "safe",
     "reason": "decodeIfPresent(_:forKey:) takes every type and every key, and gives nil for a key that is missing or null. It is handed Bool.self and the key explicit, a case of CodingKeys in this target. A value that is no Bool throws. Written with contains, decodeNil and decode the tool sees the proof, but decoding was a fifth slower.",
     "writer": 9681
   },
   {
     "place": "Sources/Apple Podcasts RSS Foundation Integration/Apple.PodcastsRSS.Channel+Encodable.swift init unseen",
-    "digest": "e2f42ebbf252f56c-7e0d9fc4b9ce750a",
+    "digest": "527374b806398a5a-5a0a2dd0df1bd16c",
     "claim": "safe",
     "reason": "decodeIfPresent(_:forKey:) takes every type and every key, and gives nil for a key that is missing or null. It is handed Bool.self and the key block, a case of CodingKeys in this target. A value that is no Bool throws. Written with contains, decodeNil and decode the tool sees the proof, but decoding was a fifth slower.",
     "writer": 9681
   },
   {
     "place": "Sources/Apple Podcasts RSS Foundation Integration/Apple.PodcastsRSS.Channel+Encodable.swift init unseen",
-    "digest": "9a0125344d79e6fd-7e0d9fc4b9ce750a",
+    "digest": "f8b1e5c9d15a05e9-5a0a2dd0df1bd16c",
     "claim": "safe",
     "reason": "decodeIfPresent(_:forKey:) takes every type and every key, and gives nil for a key that is missing or null. It is handed Apple.PodcastsRSS.Channel.Kind.self and the key type, a case of CodingKeys in this target. A value that is there is read by Channel.Kind.init(from:) of this package, which throws where it does not fit. Written with contains, decodeNil and decode the tool sees the proof, but decoding was a fifth slower.",
     "writer": 9681
   },
   {
     "place": "Sources/Apple Podcasts RSS Foundation Integration/Apple.PodcastsRSS.Channel+Encodable.swift init unseen",
-    "digest": "fabedecab11f7483-7e0d9fc4b9ce750a",
+    "digest": "f42b176857f1ff21-5a0a2dd0df1bd16c",
     "claim": "safe",
     "reason": "decodeIfPresent(_:forKey:) takes every type and every key, and gives nil for a key that is missing or null. It is handed String.self and the key subtitle, a case of CodingKeys in this target. A value that is no String throws. Written with contains, decodeNil and decode the tool sees the proof, but decoding was a fifth slower.",
     "writer": 9681
   },
   {
     "place": "Sources/Apple Podcasts RSS Foundation Integration/Apple.PodcastsRSS.Channel+Encodable.swift init unseen",
-    "digest": "a680b5bb026cf80e-7e0d9fc4b9ce750a",
+    "digest": "18df924d2dd266b5-5a0a2dd0df1bd16c",
     "claim": "safe",
     "reason": "decodeIfPresent(_:forKey:) takes every type and every key, and gives nil for a key that is missing or null. It is handed String.self and the key summary, a case of CodingKeys in this target. A value that is no String throws. Written with contains, decodeNil and decode the tool sees the proof, but decoding was a fifth slower.",
     "writer": 9681
   },
   {
     "place": "Sources/Apple Podcasts RSS Foundation Integration/Apple.PodcastsRSS.Channel+Encodable.swift init unseen",
-    "digest": "8491b16f6e8a4640-7e0d9fc4b9ce750a",
+    "digest": "01f410ea4d99d417-5a0a2dd0df1bd16c",
     "claim": "safe",
     "reason": "decodeIfPresent(_:forKey:) takes every type and every key, and gives nil for a key that is missing or null. It is handed [String].self and the key keywords, a case of CodingKeys in this target. A value that is no [String] throws. Written with contains, decodeNil and decode the tool sees the proof, but decoding was a fifth slower.",
     "writer": 9681
   },
   {
     "place": "Sources/Apple Podcasts RSS Foundation Integration/Apple.PodcastsRSS.Duration+Encodable.swift init unseen",
-    "digest": "41a37184d96258bb-24cc72c7e8b8ab1e",
+    "digest": "3629831c8c5c876f-2552101a0b29f8b1",
     "claim": "safe",
     "reason": "decodeIfPresent(_:forKey:) takes every type and every key, and gives nil for a key that is missing or null. It is handed UInt.self and the key hours, a case of CodingKeys in this target. A value that is no UInt throws. Written with contains, decodeNil and decode the tool sees the proof, but decoding was a fifth slower.",
     "writer": 9681
   },
   {
     "place": "Sources/Apple Podcasts RSS Foundation Integration/Apple.PodcastsRSS.Item+Encodable.swift init unseen",
-    "digest": "66f4680ec151d932-c4a4a042f0e32378",
+    "digest": "caf8d5b1e58f5e53-17f03f19f1301d54",
     "claim": "safe",
     "reason": "decodeIfPresent(_:forKey:) takes every type and every key, and gives nil for a key that is missing or null. It is handed String.self and the key author, a case of CodingKeys in this target. A value that is no String throws. Written with contains, decodeNil and decode the tool sees the proof, but decoding was a fifth slower.",
     "writer": 9681
   },
   {
     "place": "Sources/Apple Podcasts RSS Foundation Integration/Apple.PodcastsRSS.Item+Encodable.swift init unseen",
-    "digest": "18a3b4939fa6a411-c4a4a042f0e32378",
+    "digest": "3b08e46eb10b447c-17f03f19f1301d54",
     "claim": "safe",
     "reason": "decodeIfPresent(_:forKey:) takes every type and every key, and gives nil for a key that is missing or null. It is handed Apple.PodcastsRSS.Duration.self and the key duration, a case of CodingKeys in this target. A value that is there is read by Duration.init(from:) of this package, which throws where it does not fit. Written with contains, decodeNil and decode the tool sees the proof, but decoding was a fifth slower.",
     "writer": 9681
   },
   {
     "place": "Sources/Apple Podcasts RSS Foundation Integration/Apple.PodcastsRSS.Item+Encodable.swift init unseen",
-    "digest": "0eef1f0b5df61b65-c4a4a042f0e32378",
+    "digest": "bde44bf79d5461e0-17f03f19f1301d54",
     "claim": "safe",
     "reason": "decodeIfPresent(_:forKey:) takes every type and every key, and gives nil for a key that is missing or null. It is handed Bool.self and the key explicit, a case of CodingKeys in this target. A value that is no Bool throws. Written with contains, decodeNil and decode the tool sees the proof, but decoding was a fifth slower.",
     "writer": 9681
   },
   {
     "place": "Sources/Apple Podcasts RSS Foundation Integration/Apple.PodcastsRSS.Item+Encodable.swift init unseen",
-    "digest": "ac2b5fe4043e6d02-c4a4a042f0e32378",
+    "digest": "162043b9b87ecad3-17f03f19f1301d54",
     "claim": "safe",
     "reason": "decodeIfPresent(_:forKey:) takes every type and every key, and gives nil for a key that is missing or null. It is handed Apple.PodcastsRSS.Item.Kind.self and the key kind, a case of CodingKeys in this target. A value that is there is read by Item.Kind.init(from:) of this package, which throws where it does not fit. Written with contains, decodeNil and decode the tool sees the proof, but decoding was a fifth slower.",
     "writer": 9681
   },
   {
     "place": "Sources/Apple Podcasts RSS Foundation Integration/Apple.PodcastsRSS.Item+Encodable.swift init unseen",
-    "digest": "7c26d938b63c700b-c4a4a042f0e32378",
+    "digest": "5438fd06ad7fac11-17f03f19f1301d54",
     "claim": "safe",
     "reason": "decodeIfPresent(_:forKey:) takes every type and every key, and gives nil for a key that is missing or null. It is handed UInt.self and the key season, a case of CodingKeys in this target. A value that is no UInt throws. Written with contains, decodeNil and decode the tool sees the proof, but decoding was a fifth slower.",
     "writer": 9681
   },
   {
     "place": "Sources/Apple Podcasts RSS Foundation Integration/Apple.PodcastsRSS.Item+Encodable.swift init unseen",
-    "digest": "44f0c238716fd844-c4a4a042f0e32378",
+    "digest": "1a08064f0fe69c47-17f03f19f1301d54",
     "claim": "safe",
     "reason": "decodeIfPresent(_:forKey:) takes every type and every key, and gives nil for a key that is missing or null. It is handed UInt.self and the key episode, a case of CodingKeys in this target. A value that is no UInt throws. Written with contains, decodeNil and decode the tool sees the proof, but decoding was a fifth slower.",
     "writer": 9681
   },
   {
     "place": "Sources/Apple Podcasts RSS Foundation Integration/Apple.PodcastsRSS.Item+Encodable.swift init unseen",
-    "digest": "0b3b4a0d3798f8bf-c4a4a042f0e32378",
+    "digest": "55458ceb3528a92c-17f03f19f1301d54",
     "claim": "safe",
     "reason": "decodeIfPresent(_:forKey:) takes every type and every key, and gives nil for a key that is missing or null. It is handed String.self and the key title, a case of CodingKeys in this target. A value that is no String throws. Written with contains, decodeNil and decode the tool sees the proof, but decoding was a fifth slower.",
     "writer": 9681
   },
   {
     "place": "Sources/Apple Podcasts RSS Foundation Integration/Apple.PodcastsRSS.Item+Encodable.swift init unseen",
-    "digest": "2723d4b2a6201688-c4a4a042f0e32378",
+    "digest": "8529e4dcd8c17b1f-17f03f19f1301d54",
     "claim": "safe",
     "reason": "decodeIfPresent(_:forKey:) takes every type and every key, and gives nil for a key that is missing or null. It is handed String.self and the key subtitle, a case of CodingKeys in this target. A value that is no String throws. Written with contains, decodeNil and decode the tool sees the proof, but decoding was a fifth slower.",
     "writer": 9681
   },
   {
     "place": "Sources/Apple Podcasts RSS Foundation Integration/Apple.PodcastsRSS.Item+Encodable.swift init unseen",
-    "digest": "5e564efb49085731-c4a4a042f0e32378",
+    "digest": "5e72c883380a319e-17f03f19f1301d54",
     "claim": "safe",
     "reason": "decodeIfPresent(_:forKey:) takes every type and every key, and gives nil for a key that is missing or null. It is handed String.self and the key summary, a case of CodingKeys in this target. A value that is no String throws. Written with contains, decodeNil and decode the tool sees the proof, but decoding was a fifth slower.",
     "writer": 9681
   },
   {
     "place": "Sources/Apple Podcasts RSS Foundation Integration/Apple.PodcastsRSS.Item+Encodable.swift init unseen",
-    "digest": "4a18226bc9d13963-c4a4a042f0e32378",
+    "digest": "99d6f5484b04b4da-17f03f19f1301d54",
     "claim": "safe",
     "reason": "decodeIfPresent(_:forKey:) takes every type and every key, and gives nil for a key that is missing or null. It is handed IETF.RFC.`3986`.URI.self and the key image, a case of CodingKeys in this target. A value that is there is read by the decoding initializer of the URI, which throws where it does not fit and is judged in its own package. Written with contains, decodeNil and decode the tool sees the proof, but decoding was a fifth slower.",
     "writer": 9681
