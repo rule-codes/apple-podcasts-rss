@@ -28,8 +28,8 @@ extension `Duration Overflow Tests` {
                 minutes: Cardinal(rest / 60),
                 seconds: Cardinal(rest % 60)
             )
-            #expect(largest.totalSeconds == Cardinal(UInt.max))
-            #expect(largest == Apple.PodcastsRSS.Duration(totalSeconds: Cardinal(UInt.max)))
+            #expect(largest.totalSeconds == Cardinal.max)
+            #expect(largest == Apple.PodcastsRSS.Duration(totalSeconds: Cardinal.max))
             #expect(throws: Apple.PodcastsRSS.Duration.Error.tooLong) {
                 try Apple.PodcastsRSS.Duration(
                     hours: Cardinal(hours),
@@ -50,7 +50,7 @@ extension `Duration Overflow Tests` {
 
         @Test
         func `the largest number of seconds passes through a Swift duration and back`() throws {
-            let largest = Apple.PodcastsRSS.Duration(totalSeconds: Cardinal(UInt.max))
+            let largest = Apple.PodcastsRSS.Duration(totalSeconds: Cardinal.max)
             #expect(largest.swift == Swift::Duration.seconds(UInt.max))
             #expect(try Apple.PodcastsRSS.Duration(largest.swift) == largest)
         }
